@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\AdminController;
 use App\Http\Controllers\AdminLaporanController;
+use App\Http\Controllers\AdminLaporanExportController;
 use App\Http\Controllers\AdminPesananController;
 use App\Http\Controllers\AuthPelangganController;
 use App\Http\Controllers\BerandaController;
@@ -108,6 +109,8 @@ Route::prefix('admin')->name('admin.')->middleware(AdminOnly::class)->group(func
 
     // Laporan penjualan dan pengaturan kedai
     Route::get('laporan', [AdminLaporanController::class, 'index'])->name('laporan.index');
+    Route::get('laporan/export/pdf', [AdminLaporanExportController::class, 'pdf'])->name('laporan.export.pdf');
+    Route::get('laporan/export/excel', [AdminLaporanExportController::class, 'excel'])->name('laporan.export.excel');
     Route::view('pengaturan', 'admin.pengaturan')->name('pengaturan');
 });
 

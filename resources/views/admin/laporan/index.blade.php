@@ -5,7 +5,10 @@
 @section('subheading', 'Lihat performa menu dan rincian nilai pesanan pada periode yang dipilih.')
 
 @section('aksi')
-    <a href="#" class="btn btn-outline-dark js-segera"><i class="bi bi-download me-1"></i> Ekspor laporan</a>
+    <div class="d-flex gap-2 flex-wrap">
+        <a href="{{ route('admin.laporan.export.pdf', ['dari' => $dari, 'sampai' => $sampai]) }}" class="btn btn-outline-dark"><i class="bi bi-file-earmark-pdf me-1"></i> Ekspor PDF</a>
+        <a href="{{ route('admin.laporan.export.excel', ['dari' => $dari, 'sampai' => $sampai]) }}" class="btn btn-outline-dark"><i class="bi bi-file-earmark-excel me-1"></i> Ekspor Excel</a>
+    </div>
 @endsection
 
 @section('content')
